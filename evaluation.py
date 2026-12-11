@@ -26,11 +26,7 @@ def calculate_precision_at_k(results, relevant_docs, k=10):
         if doc_id in relevant_docs:
             relevant_count += 1
 
-    if not top_k:
-        return 0.0
-
-    return relevant_count / len(top_k)
-
+    return relevant_count / k
 
 def calculate_average_precision(results, relevant_docs):
     relevant_count = 0
@@ -68,7 +64,7 @@ def calculate_map(all_results, relevance_dict):
     return sum(average_precisions) / len(average_precisions)
 
 
-def plot_precision_recall(all_results, relevance_dict):
+def plot_precision_recall(all_results, relevance_dict, filename="precision_recall.png"):
 
     for query_id, results in all_results.items():
 
@@ -105,5 +101,5 @@ def plot_precision_recall(all_results, relevance_dict):
     plt.title("Precision-Recall Curves")
     plt.legend()
     plt.grid()
-    plt.savefig("precision_recall.png")
+    plt.savefig(filename)
     plt.close()
