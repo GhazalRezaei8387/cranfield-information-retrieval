@@ -165,14 +165,5 @@ def main():
         filename="precision_recall_q2.png"
     )
 
-    # Verify candidate documents
-    first_query_id = queries[0].query_id
-
-    candidates = thresholded_details[first_query_id]["candidates_A"]
-    topk = thresholded_details[first_query_id]["topk_results"]
-
-    print("\nCandidate Validation:")
-    print(all(doc_id in candidates for doc_id, score in topk))
-
 if __name__ == "__main__":
     main()
